@@ -18,6 +18,7 @@ export type TFrontmatter = Record<string, unknown> & {
 	"dg-hide"?: boolean;
 	"dg-pinned"?: boolean;
 	"dg-metatags"?: string;
+	"dg-hide-from-search"?: boolean;
 	tags?: string;
 };
 
@@ -27,6 +28,7 @@ export type TPublishedFrontMatter = Record<string, unknown> & {
 	pinned?: boolean;
 	permalink?: string;
 	hide?: boolean;
+	hideFromSearch?: boolean;
 };
 
 export class FrontmatterCompiler {
@@ -148,6 +150,11 @@ export class FrontmatterCompiler {
 
 			if (baseFrontMatter["dg-pinned"]) {
 				publishedFrontMatter["pinned"] = baseFrontMatter["dg-pinned"];
+			}
+
+			if (baseFrontMatter["dg-hide-from-search"]) {
+				publishedFrontMatter["hideFromSearch"] =
+					baseFrontMatter["dg-hide-from-search"];
 			}
 		}
 
